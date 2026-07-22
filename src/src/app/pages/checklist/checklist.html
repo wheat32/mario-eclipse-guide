@@ -36,8 +36,12 @@
               ></div>
             </div>
             <div class="d-flex justify-content-between small text-body-secondary">
-              <span><i class="bi bi-brightness-high-fill text-shine"></i> {{ progress.shineCollected() }}/{{ progress.shineTotal }}</span>
-              <span><i class="bi bi-coin" style="color:#2f7bff"></i> {{ progress.blueCoinCollected() }}/{{ progress.blueCoinTotal }}</span>
+              <span class="d-inline-flex align-items-center gap-1" title="Shine Sprites collected">
+                <img [src]="images.shine" alt="Shine Sprites" class="count-icon" />{{ progress.shineCollected() }}/{{ progress.shineTotal }}
+              </span>
+              <span class="d-inline-flex align-items-center gap-1" title="Blue Coins collected">
+                <img [src]="images.blueCoin" alt="Blue Coins" class="count-icon" />{{ progress.blueCoinCollected() }}/{{ progress.blueCoinTotal }}
+              </span>
             </div>
           </div>
         </div>
@@ -48,6 +52,7 @@
               {{ group.name }}
             </span>
             @for (stage of group.stages; track stage.id) {
+              @let c = counts(stage);
               <button
                 type="button"
                 class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
@@ -60,8 +65,13 @@
                   }
                   {{ stage.name }}
                 </span>
-                <span class="badge rounded-pill text-bg-secondary ms-2">
-                  {{ progress.stageCollected(stage.id) }}/{{ stage.collectibles.length }}
+                <span class="d-inline-flex align-items-center gap-2 ms-2 small flex-shrink-0">
+                  <span class="d-inline-flex align-items-center gap-1" title="Shine Sprites collected">
+                    <img [src]="images.shine" alt="Shine Sprites" class="count-icon" />{{ c.shineDone }}/{{ c.shineTotal }}
+                  </span>
+                  <span class="d-inline-flex align-items-center gap-1" title="Blue Coins collected">
+                    <img [src]="images.blueCoin" alt="Blue Coins" class="count-icon" />{{ c.blueCoinDone }}/{{ c.blueCoinTotal }}
+                  </span>
                 </span>
               </button>
             }
@@ -94,16 +104,22 @@
       </div>
 
       @for (vs of visibleStages(); track vs.stage.id) {
+        @let hc = counts(vs.stage);
         <section class="stage-section mb-5" [id]="'stage-' + vs.stage.id">
-          <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-            <h2 class="h4 mb-0">
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+            <h2 class="h4 mb-0 text-truncate">
               @if (vs.stage.icon) {
                 <i class="bi bi-{{ vs.stage.icon }} me-2 text-primary"></i>
               }
               {{ vs.stage.name }}
             </h2>
-            <span class="badge text-bg-secondary">
-              {{ progress.stageCollected(vs.stage.id) }} / {{ vs.stage.collectibles.length }}
+            <span class="d-inline-flex align-items-center gap-2 flex-shrink-0">
+              <span class="badge bg-body-tertiary text-body border d-inline-flex align-items-center gap-1" title="Shine Sprites collected">
+                <img [src]="images.shine" alt="Shine Sprites" class="count-icon" /> {{ hc.shineDone }} / {{ hc.shineTotal }}
+              </span>
+              <span class="badge bg-body-tertiary text-body border d-inline-flex align-items-center gap-1" title="Blue Coins collected">
+                <img [src]="images.blueCoin" alt="Blue Coins" class="count-icon" /> {{ hc.blueCoinDone }} / {{ hc.blueCoinTotal }}
+              </span>
             </span>
           </div>
 

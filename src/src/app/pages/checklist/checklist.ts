@@ -106,6 +106,44 @@ export class Checklist implements AfterViewInit
     }
   }
 
+  /**
+   * Per-stage tallies for the two counters: Shine Sprites and Blue Coins.
+   * Reads the collected signal (via isCollected) so it stays reactive.
+   */
+  protected counts(stage: Stage): {
+    shineDone: number;
+    shineTotal: number;
+    blueCoinDone: number;
+    blueCoinTotal: number;
+  }
+  {
+    let shineDone = 0;
+    let shineTotal = 0;
+    let blueCoinDone = 0;
+    let blueCoinTotal = 0;
+    for (const c of stage.collectibles)
+    {
+      const done = this.progress.isCollected(c.id);
+      if (c.type === 'shine')
+      {
+        shineTotal++;
+        if (done)
+        {
+          shineDone++;
+        }
+      }
+      else
+      {
+        blueCoinTotal++;
+        if (done)
+        {
+          blueCoinDone++;
+        }
+      }
+    }
+    return { shineDone, shineTotal, blueCoinDone, blueCoinTotal };
+  }
+
   /** Download the current progress as a JSON backup file. */
   protected exportProgress(): void
   {

@@ -132,6 +132,11 @@ own area, ordered above Delfino Plaza.
   - 46 Shines across Peach's Castle's 29 warp-painting bonus levels + the secret
     mirror star.
   - 180 Blue Coins with location hints (Blue Coin Hunt section).
+- **Graffiti Blue Coins name the character and color** (per the guide's Coins
+  Key): Shadow Mario's marks are red **M**, and "graffiti pairs" are red
+  **△ / X / O** (clean one, race to its match). Hidden coins ("?") and the
+  brown/blue hidden markings keep their sourced descriptions — nothing is
+  colored by assumption.
 
 Guides: `guides.ts` holds 11 guides — the Airstrip-return guide, base-game
 "hardest Shine" guides (Lily Pad Ride, Watermelon Festival, Yoshi's Fruit

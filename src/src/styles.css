@@ -41,6 +41,13 @@ body {
   color: #fff;
 }
 
+/* Small Shine/Blue Coin images used in the per-stage counters */
+.count-icon {
+  height: 1.15em;
+  width: auto;
+  object-fit: contain;
+}
+
 /* Collectible icons on the checklist */
 .collectible-icon {
   width: 34px;
