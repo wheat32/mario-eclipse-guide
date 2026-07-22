@@ -1,0 +1,63 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# checkout needs `contents: read`; the Pages deploy needs `pages` + `id-token`.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; don't cancel an in-progress run mid-deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: Install dependencies
+        working-directory: src
+        run: npm ci
+
+      # The base href for the GitHub Pages project site (/mario-eclipse-guide/)
+      # is set in the package.json "build" script.
+      - name: Build
+        working-directory: src
+        run: npm run build
+
+      # SPA deep-link fallback: GitHub Pages serves 404.html for unknown paths,
+      # which re-boots the Angular app so client-side routes resolve.
+      - name: Copy index.html to 404.html
+        run: cp src/dist/src/browser/index.html src/dist/src/browser/404.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: src/dist/src/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

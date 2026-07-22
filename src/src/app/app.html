@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-md navbar-dark sme-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/">
+      <i class="bi bi-brightness-high-fill text-warning"></i>
+      <span>Super Mario Eclipse</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <i class="bi bi-house-door me-1"></i>Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/checklist" routerLinkActive="active">
+            <i class="bi bi-check2-square me-1"></i>Checklist
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/guides" routerLinkActive="active">
+            <i class="bi bi-book me-1"></i>Guides
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <button
+            class="nav-link dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Choose theme"
+          >
+            @switch (theme.preference()) {
+              @case ('light') { <i class="bi bi-sun-fill me-1"></i> }
+              @case ('dark') { <i class="bi bi-moon-stars-fill me-1"></i> }
+              @default { <i class="bi bi-circle-half me-1"></i> }
+            }
+            Theme
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <button class="dropdown-item" type="button" [class.active]="theme.preference() === 'light'" (click)="theme.set('light')">
+                <i class="bi bi-sun-fill me-2"></i>Light
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" [class.active]="theme.preference() === 'dark'" (click)="theme.set('dark')">
+                <i class="bi bi-moon-stars-fill me-2"></i>Dark
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item" type="button" [class.active]="theme.preference() === 'auto'" (click)="theme.set('auto')">
+                <i class="bi bi-circle-half me-2"></i>Auto <span class="text-body-secondary small">(system)</span>
+              </button>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="app-main">
+  <router-outlet />
+</main>
+
+<footer class="sme-footer text-center py-4 mt-5">
+  <div class="container small">
+    <p class="mb-1">Super Mario Eclipse — Collectible Guide &amp; Checklist</p>
+    <p class="mb-0 text-secondary">
+      Fan-made companion · Progress saved locally in your browser · {{ year }}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,116 @@
+/* ── Super Mario Eclipse — global theme ─────────────────────────────────── */
+:root {
+  --sme-navy: #0b1e5b;
+  --sme-blue: #123a8f;
+  --sme-sun: #f5b301;
+  --sme-sky: #eaf2ff;
+}
+
+body {
+  background: var(--sme-sky);
+  color: #1b2333;
+}
+
+/* Dark mode: let Bootstrap's color mode drive the page background/text. */
+[data-bs-theme='dark'] body {
+  background: #0b0f16;
+  color: var(--bs-body-color);
+}
+[data-bs-theme='dark'] .sme-footer {
+  background: #06090f;
+}
+/* Collected rows: a touch more contrast on dark backgrounds. */
+[data-bs-theme='dark'] .collectible-item.is-collected {
+  background: rgba(25, 135, 84, 0.14);
+}
+[data-bs-theme='dark'] .collectible-item.is-collected .collectible-name {
+  color: #9aa4af;
+}
+
+.text-shine {
+  color: var(--sme-sun) !important;
+}
+
+.badge-shine {
+  background-color: var(--sme-sun);
+  color: #4a3400;
+}
+
+.badge-blue-coin {
+  background-color: #2f7bff;
+  color: #fff;
+}
+
+/* Collectible icons on the checklist */
+.collectible-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* Fallback glyph when an image hasn't been added yet */
+.collectible-icon-fallback {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+.collectible-icon-fallback.shine {
+  background: rgba(245, 179, 1, 0.18);
+  color: var(--sme-sun);
+}
+.collectible-icon-fallback.blue-coin {
+  background: rgba(47, 123, 255, 0.18);
+  color: #2f7bff;
+}
+
+/* A collected row gets a subtle green wash + strikethrough on the name */
+.collectible-item.is-collected {
+  background: rgba(25, 135, 84, 0.06);
+}
+.collectible-item.is-collected .collectible-name {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+/* Sticky stage navigation on the checklist */
+.stage-nav {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+.stage-nav .list-group-item.active {
+  background-color: var(--sme-navy);
+  border-color: var(--sme-navy);
+}
+
+/* Offset anchor jumps so the sticky navbar doesn't cover stage headings */
+.stage-section {
+  scroll-margin-top: 80px;
+}
+
+.hero-banner {
+  background:
+    radial-gradient(circle at 70% 30%, rgba(245, 67, 54, 0.25), transparent 55%),
+    linear-gradient(160deg, #1a0b2e 0%, #0b1e5b 55%, #06122f 100%);
+  border-bottom: 4px solid var(--sme-sun);
+}
+.hero-banner img {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+}
+
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.5rem rgba(11, 30, 91, 0.18) !important;
+}

@@ -1,0 +1,67 @@
+<div class="container py-4" style="max-width: 820px">
+  @if (guide(); as g) {
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a routerLink="/guides">Guides</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ g.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      @if (stageName()) {
+        <span class="badge text-bg-secondary">{{ stageName() }}</span>
+      }
+      @if (g.difficulty) {
+        <span class="badge text-bg-secondary">{{ g.difficulty }}</span>
+      }
+    </div>
+
+    <h1 class="h3">{{ g.title }}</h1>
+    <p class="lead text-body-secondary">{{ g.summary }}</p>
+    <hr />
+
+    @for (section of g.sections; track $index) {
+      <section class="mb-4">
+        @if (section.heading) {
+          <h2 class="h5">{{ section.heading }}</h2>
+        }
+        @for (para of section.body; track $index) {
+          <p>{{ para }}</p>
+        }
+
+        @if (section.image) {
+          <figure class="figure w-100">
+            <img [src]="imagePath(section.image)" class="figure-img img-fluid rounded shadow-sm" [alt]="section.imageCaption || g.title" />
+            @if (section.imageCaption) {
+              <figcaption class="figure-caption">{{ section.imageCaption }}</figcaption>
+            }
+          </figure>
+        }
+
+        @if (section.tips && section.tips.length > 0) {
+          <div class="alert alert-warning">
+            <div class="fw-semibold mb-1"><i class="bi bi-lightbulb me-1"></i>Tips</div>
+            <ul class="mb-0">
+              @for (tip of section.tips; track $index) {
+                <li>{{ tip }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </section>
+    }
+
+    <a routerLink="/checklist" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left me-1"></i>Back to checklist
+    </a>
+  } @else {
+    <div class="text-center py-5">
+      <i class="bi bi-exclamation-triangle display-4 text-warning"></i>
+      <h1 class="h4 mt-3">Guide not found</h1>
+      <p class="text-body-secondary">We couldn't find a guide with id "{{ id() }}".</p>
+      <a routerLink="/guides" class="btn btn-primary">
+        <i class="bi bi-book me-1"></i>Browse all guides
+      </a>
+    </div>
+  }
+</div>
