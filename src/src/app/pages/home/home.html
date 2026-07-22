@@ -45,8 +45,8 @@
           <div class="row text-center g-3">
             <div class="col-6">
               <div class="border rounded py-2">
-                <div class="fs-4 fw-bold text-shine">
-                  <i class="bi bi-brightness-high-fill"></i>
+                <div class="fs-4 fw-bold text-shine d-flex align-items-center justify-content-center gap-2">
+                  <img [src]="images.shine" alt="Shine Sprites" class="stat-icon" />
                   {{ progress.shineCollected() }} / {{ progress.shineTotal }}
                 </div>
                 <div class="small text-body-secondary">Shine Sprites</div>
@@ -54,8 +54,8 @@
             </div>
             <div class="col-6">
               <div class="border rounded py-2">
-                <div class="fs-4 fw-bold" style="color: #2f7bff">
-                  <i class="bi bi-coin"></i>
+                <div class="fs-4 fw-bold d-flex align-items-center justify-content-center gap-2" style="color: #2f7bff">
+                  <img [src]="images.blueCoin" alt="Blue Coins" class="stat-icon" />
                   {{ progress.blueCoinCollected() }} / {{ progress.blueCoinTotal }}
                 </div>
                 <div class="small text-body-secondary">Blue Coins</div>

@@ -48,6 +48,13 @@ body {
   object-fit: contain;
 }
 
+/* Larger Shine/Blue Coin images used in the home progress tiles */
+.stat-icon {
+  height: 1.5em;
+  width: auto;
+  object-fit: contain;
+}
+
 /* Collectible icons on the checklist */
 .collectible-icon {
   width: 34px;
